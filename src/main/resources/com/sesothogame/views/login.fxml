@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.Glow?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/17.0.2-ea"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.sesothogame.controllers.LoginController"
+           style="-fx-background-color: transparent;">
+
+    <!-- Background with gradient -->
+    <Rectangle width="800" height="600">
+        <fill>
+            <LinearGradient startX="0" startY="0" endX="1" endY="1">
+                <Stop offset="0" color="#1a1a2e"/>
+                <Stop offset="0.5" color="#16213e"/>
+                <Stop offset="1" color="#0f3460"/>
+            </LinearGradient>
+        </fill>
+    </Rectangle>
+
+    <!-- Decorative circles -->
+    <Circle radius="80" fill="rgba(255,255,255,0.03)" centerX="100" centerY="100"/>
+    <Circle radius="60" fill="rgba(255,255,255,0.02)" centerX="700" centerY="500"/>
+    <Circle radius="40" fill="rgba(255,255,255,0.04)" centerX="200" centerY="450"/>
+
+    <!-- Main login container -->
+    <StackPane style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 20;
+                     -fx-border-color: rgba(255,255,255,0.2); -fx-border-width: 1; -fx-border-radius: 20;">
+        <effect>
+            <DropShadow radius="20" color="rgba(0,0,0,0.5)"/>
+        </effect>
+
+        <VBox spacing="25" alignment="CENTER" style="-fx-padding: 40;">
+
+            <!-- App Logo and Title -->
+            <VBox spacing="10" alignment="CENTER">
+                <ImageView fitWidth="80" fitHeight="80" preserveRatio="true">
+                    <Image url="@/images/i1.jpg"/>
+                </ImageView>
+                <Label text="Papali ea Sesotho" style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;">
+                    <font>
+                        <Font name="Arial" size="28"/>
+                    </font>
+                </Label>
+                <Label text="Kenang ho qala papali" style="-fx-text-fill: #b0b0b0; -fx-font-size: 14px;"/>
+            </VBox>
+
+            <!-- Error Label -->
+            <Label fx:id="errorLabel" style="-fx-text-fill: #ff4444; -fx-font-weight: bold;"
+                   visible="false" managed="false"/>
+
+            <!-- Login Form -->
+            <VBox spacing="15" style="-fx-padding: 0 20;">
+                <!-- Username Field -->
+                <VBox spacing="5">
+                    <Label text="Mabitso" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                    <TextField fx:id="usernameField" promptText="Kenya mabitso a hau"
+                               style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 10;
+                                    -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 10;
+                                    -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 12;"
+                               prefWidth="300">
+                        <padding>
+                            <Insets left="10" right="10"/>
+                        </padding>
+                    </TextField>
+                </VBox>
+
+                <!-- Password Field -->
+                <VBox spacing="5">
+                    <Label text="Phasewete" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                    <PasswordField fx:id="passwordField" promptText="Kenya phasewete ea hau"
+                                   style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 10;
+                                        -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 10;
+                                        -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 12;"
+                                   prefWidth="300">
+                        <padding>
+                            <Insets left="10" right="10"/>
+                        </padding>
+                    </PasswordField>
+                </VBox>
+
+                <!-- Remember Me & Forgot Password -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <CheckBox fx:id="rememberMeCheckbox" text="Nkhopole"
+                              style="-fx-text-fill: #b0b0b0;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Hyperlink fx:id="forgotPasswordLink" text="Phasewete e lebalitsoe?"
+                               style="-fx-text-fill: #4fc3f7;" onAction="#handleForgotPassword"/>
+                </HBox>
+            </VBox>
+
+            <!-- Buttons -->
+            <VBox spacing="10" alignment="CENTER">
+                <!-- Login Button -->
+                <Button fx:id="loginButton" text="Kena" onAction="#handleLogin"
+                        style="-fx-background-color: #4fc3f7; -fx-background-radius: 10;
+                             -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;
+                             -fx-padding: 12 40; -fx-cursor: hand;"
+                        prefWidth="200">
+                    <effect>
+                        <DropShadow radius="5" color="rgba(79,195,247,0.5)"/>
+                    </effect>
+                </Button>
+
+                <!-- Loading Indicator -->
+                <ProgressIndicator fx:id="loadingIndicator" progress="-1"
+                                   style="-fx-progress-color: #4fc3f7;"
+                                   visible="false" managed="false"/>
+
+                <!-- OR Divider -->
+                <HBox alignment="CENTER" spacing="10" style="-fx-padding: 10 0;">
+                    <Region style="-fx-background-color: rgba(255,255,255,0.3); -fx-min-height: 1; -fx-pref-width: 80;"/>
+                    <Label text="kapa" style="-fx-text-fill: #b0b0b0; -fx-font-size: 12px;"/>
+                    <Region style="-fx-background-color: rgba(255,255,255,0.3); -fx-min-height: 1; -fx-pref-width: 80;"/>
+                </HBox>
+
+                <!-- Guest Login Button -->
+                <Button fx:id="guestButton" text="🎮 Kena ka Mosebeletsi" onAction="#handleGuestLogin"
+                        style="-fx-background-color: transparent; -fx-border-color: #9b59b6;
+                             -fx-border-width: 2; -fx-border-radius: 10; -fx-text-fill: #9b59b6;
+                             -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 30;
+                             -fx-cursor: hand;"
+                        prefWidth="200">
+                    <effect>
+                        <DropShadow radius="3" color="rgba(155,89,182,0.3)"/>
+                    </effect>
+                </Button>
+
+                <!-- Signup Section -->
+                <VBox spacing="5" alignment="CENTER" style="-fx-padding: 10 0;">
+                    <Label text="Ha u na ak'haonto?" style="-fx-text-fill: #b0b0b0; -fx-font-size: 14px;"/>
+                    <Button fx:id="signupButton" text="✍️ Ngolisa hona joale" onAction="#handleSignup"
+                            style="-fx-background-color: #2ecc71; -fx-background-radius: 10;
+                                 -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;
+                                 -fx-padding: 10 30; -fx-cursor: hand;">
+                        <effect>
+                            <DropShadow radius="3" color="rgba(46,204,113,0.5)"/>
+                        </effect>
+                    </Button>
+                </VBox>
+            </VBox>
+
+            <!-- Footer -->
+            <Label text="© 2024 Papali ea ho Ithuta Sesotho. Litokelo tsohle li boloketsoe."
+                   style="-fx-text-fill: #666; -fx-font-size: 12px;"/>
+        </VBox>
+    </StackPane>
+
+    <!-- Window Controls -->
+    <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 20;" StackPane.alignment="TOP_RIGHT">
+        <Button text="_" onAction="#minimizeWindow"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 18px;
+                     -fx-cursor: hand; -fx-min-width: 30; -fx-min-height: 30;"/>
+        <Button text="✕" onAction="#closeApplication"
+                style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 18px;
+                     -fx-cursor: hand; -fx-min-width: 30; -fx-min-height: 30;"/>
+    </HBox>
+</StackPane>

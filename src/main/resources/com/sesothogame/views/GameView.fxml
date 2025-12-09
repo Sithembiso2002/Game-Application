@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.scene.image.ImageView?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sesothogame.controllers.GameController"
+            prefHeight="700" prefWidth="1300"
+            style="-fx-background-color: linear-gradient(to bottom, #1a237e, #283593);">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 20;">
+            <HBox alignment="CENTER" spacing="50">
+                <VBox alignment="CENTER_LEFT">
+                    <Label text="SESOTHO LEARNING GAME"
+                           style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                    <Label text="Botho - Test Your Knowledge"
+                           style="-fx-text-fill: #bbdefb; -fx-font-size: 14px;"/>
+                </VBox>
+
+                <VBox alignment="CENTER">
+                    <Label text="Dintlha:" style="-fx-text-fill: white;"/>
+                    <Label fx:id="scoreLabel" text="0"
+                           style="-fx-text-fill: #FFD700; -fx-font-size: 20px;"/>
+                </VBox>
+
+                <VBox alignment="CENTER">
+                    <Label text="Potso:" style="-fx-text-fill: white;"/>
+                    <Label fx:id="progressLabel" text="1/5"
+                           style="-fx-text-fill: white; -fx-font-size: 16px;"/>
+                </VBox>
+
+                <VBox alignment="CENTER">
+                    <Label text="NAKO:" style="-fx-text-fill: white;"/>
+                    <Label fx:id="timerLabel" text="30s"
+                           style="-fx-text-fill: #4CAF50; -fx-font-size: 20px;"/>
+                </VBox>
+
+                <Button text="⏸️" onAction="#showPauseMenu"
+                        style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+            </HBox>
+
+            <ProgressBar fx:id="progressBar" prefWidth="1200"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="30" alignment="CENTER" style="-fx-padding: 40;">
+            <Text fx:id="questionText"
+                  style="-fx-fill: white; -fx-font-size: 24px; -fx-text-alignment: center;"
+                  wrappingWidth="1000"/>
+
+            <VBox fx:id="mediaContainer" alignment="CENTER"
+                  style="-fx-padding: 20; -fx-background-color: rgba(0,0,0,0.2); -fx-background-radius: 10;">
+                <ImageView fx:id="questionImage"
+                           fitWidth="400" fitHeight="250"
+                           preserveRatio="true"/>
+            </VBox>
+
+            <Button fx:id="replayButton" text="🔁 Bapisa hape"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+
+            <GridPane hgap="20" vgap="20" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="350"/>
+                    <ColumnConstraints prefWidth="350"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints prefHeight="70"/>
+                    <RowConstraints prefHeight="70"/>
+                </rowConstraints>
+
+                <Button fx:id="optionButton1" text="1." GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Button fx:id="optionButton2" text="2." GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Button fx:id="optionButton3" text="3." GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Button fx:id="optionButton4" text="4." GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" style="-fx-padding: 20;">
+            <Button fx:id="nextButton" text="Eya Potong e Latelang →"
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 10 30;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,76 @@
+/* login.css - Styles for login screen */
+
+/* Base styles */
+.root {
+    -fx-font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+/* Text field focus effect */
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #4fc3f7 !important;
+    -fx-border-width: 2px !important;
+    -fx-effect: dropshadow(gaussian, rgba(79,195,247,0.3), 10, 0, 0, 0);
+}
+
+/* Button hover effects */
+#loginButton:hover {
+    -fx-background-color: #29b6f6 !important;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-effect: dropshadow(gaussian, rgba(79,195,247,0.5), 15, 0, 0, 0);
+}
+
+#signupButton:hover {
+    -fx-background-color: rgba(79,195,247,0.1) !important;
+    -fx-text-fill: white !important;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Hyperlink hover */
+.hyperlink:hover {
+    -fx-text-fill: #29b6f6 !important;
+    -fx-underline: true;
+}
+
+/* Checkbox styling */
+.check-box .box {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-radius: 4px;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #4fc3f7;
+}
+
+/* Window control buttons hover */
+.button:hover {
+    -fx-background-color: rgba(255,255,255,0.1) !important;
+    -fx-background-radius: 15px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { translate-y: 20px; opacity: 0; }
+    to { translate-y: 0px; opacity: 1; }
+}
+
+/* Apply animations to main container */
+StackPane > StackPane {
+    -fx-animation: fadeIn 0.5s ease-in;
+}
+
+VBox {
+    -fx-animation: slideUp 0.5s ease-out;
+}
+
+/* Loading animation */
+.progress-indicator {
+    -fx-progress-color: #4fc3f7;
+}

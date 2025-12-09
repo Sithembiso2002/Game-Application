@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sesothogame.controllers.MainController"
+            stylesheets="@../../../../resources/css/styles.css">
+
+    <top>
+        <VBox alignment="CENTER" styleClass="header">
+            <ImageView fitHeight="100" fitWidth="300" preserveRatio="true">
+                <Image url="@/images/i1.jpg" />
+            </ImageView>
+            <Text text="Sesotho Learning Game" styleClass="title-text"/>
+            <Text text="Re ithute Sesotho ka monate!" styleClass="subtitle-text"/>
+        </VBox>
+    </top>
+
+    <center>
+        <GridPane hgap="20" vgap="20" alignment="CENTER">
+            <padding><Insets top="40" bottom="40" left="40" right="40"/></padding>
+
+            <!-- Category Cards -->
+            <VBox styleClass="category-card" onMouseClicked="#onLilothoClicked"
+                  GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <ImageView fitHeight="80" fitWidth="80">
+                    <Image url="@/images/i1.jpg" />
+                </ImageView>
+                <Label text="Lilotho" styleClass="category-title"/>
+                <Label text="Ditswa le ditso" styleClass="category-desc"/>
+            </VBox>
+
+            <VBox styleClass="category-card" onMouseClicked="#onLipapaliClicked"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <ImageView fitHeight="80" fitWidth="80">
+                    <Image url="@/images/i1.jpg" />
+                </ImageView>
+                <Label text="Lipapali" styleClass="category-title"/>
+                <Label text="Dipapali tsa Basotho" styleClass="category-desc"/>
+            </VBox>
+
+            <VBox styleClass="category-card" onMouseClicked="#onMaeleClicked"
+                  GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <ImageView fitHeight="80" fitWidth="80">
+                    <Image url="@/images/i1.jpg" />
+                </ImageView>
+                <Label text="Maele" styleClass="category-title"/>
+                <Label text="Ditaelo le ditlhahiso" styleClass="category-desc"/>
+            </VBox>
+
+            <VBox styleClass="category-card" onMouseClicked="#onDijoClicked"
+                  GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <ImageView fitHeight="80" fitWidth="80">
+                    <Image url="@/images/i1.jpg" />
+                </ImageView>
+                <Label text="Dijo tsa Sesotho" styleClass="category-title"/>
+                <Label text="Lijo le mekhoa ea ho ja" styleClass="category-desc"/>
+            </VBox>
+
+            <VBox styleClass="category-card" onMouseClicked="#onMeketeClicked"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <ImageView fitHeight="80" fitWidth="80">
+                    <Image url="@/images/i1.jpg" />
+                </ImageView>
+                <Label text="Mekete" styleClass="category-title"/>
+                <Label text="Mekete le mmino" styleClass="category-desc"/>
+            </VBox>
+
+            <VBox styleClass="category-card" onMouseClicked="#onScoreClicked"
+                  GridPane.columnIndex="2" GridPane.rowIndex="1">
+                <ImageView fitHeight="80" fitWidth="80">
+                    <Image url="@/images/i1.jpg" />
+                </ImageView>
+                <Label text="Diphetho" styleClass="category-title"/>
+                <Label text="Bona diphetho tsa hau" styleClass="category-desc"/>
+            </VBox>
+        </GridPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" styleClass="footer">
+            <Button text="Tlhaloso" styleClass="info-button" onAction="#onInfoClicked"/>
+            <Button text="Tloha" styleClass="exit-button" onAction="#onExitClicked"/>
+        </HBox>
+    </bottom>
+</BorderPane>
